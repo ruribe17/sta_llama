@@ -1,3 +1,76 @@
+/*
+FILE_METADATA:
+FileName: CMakeLists.txt
+FilePath: /CMakeLists.txt
+Module: build-system
+PrimaryResponsibility: Configura y gestiona la compilación del proyecto llama.cpp mediante CMake, incluyendo bibliotecas, herramientas, ejemplos, pruebas y soporte multiplataforma para aceleración por hardware.
+DetailedDescription:
+- Define el proyecto llama.cpp con soporte para C y C++17/20, configurando estándares, optimizaciones y definiciones de compilación según el sistema operativo (Windows, Linux, macOS, Emscripten).
+- Configura opciones de compilación para sanitizadores (Thread, Address, Undefined), advertencias, y soporte para compiladores como MSVC, GCC, Clang y Emscripten.
+- Habilita y gestiona dependencias opcionales como libcurl, LLGuidance, CUDA, Metal, Vulkan, SYCL, CANN y otras aceleraciones de hardware mediante variables de opción (option()).
+- Importa módulos personalizados desde cmake/ y configura la integración con la biblioteca ggml, transfiriendo sus opciones de compilación y definiciones.
+- Implementa mecanismos de compatibilidad y deprecación para opciones antiguas (LLAMA_CUDA → GGML_CUDA, etc.) mediante funciones personalizadas.
+- Construye las bibliotecas ggml y llama, y genera binarios para ejemplos, pruebas, servidor HTTP, utilidades de cuantización y conversión de modelos (convert_hf_to_gguf.py).
+- Configura la instalación de encabezados, bibliotecas, binarios y archivos de configuración de paquetes CMake y pkg-config para integración con otros proyectos.
+- Genera archivos de instalación y metadatos (llama-config.cmake, llama.pc, llama-version.cmake) para soporte de package discovery en sistemas empaquetados.
+
+MainClasses:
+- No se definen clases en este archivo, es un script de construcción CMake.
+
+MainFunctions:
+- project(): Inicializa el proyecto llama.cpp con lenguajes C y C++.
+- add_subdirectory(): Incluye submódulos (ggml, src, common, examples, tests, vendor) para su compilación.
+- option(): Define opciones de compilación configurables por el usuario (LLAMA_BUILD_TESTS, LLAMA_CUDA, LLAMA_CURL, etc.).
+- add_compile_options(), add_link_options(): Configura flags de compilación y enlace específicos por plataforma y sanitizer.
+- set_target_properties(): Asigna propiedades a targets (ej. PUBLIC_HEADER para llama.h).
+- install(): Instala bibliotecas, encabezados, scripts y archivos de configuración en rutas estándar del sistema.
+- configure_package_config_file(), write_basic_package_version_file(): Genera archivos de configuración para CMake find_package().
+- cmake_minimum_required(): Establece la versión mínima de CMake requerida para funcionalidades como add_link_options.
+
+Dependencies:
+- ggml: Biblioteca principal de operaciones tensoriales y cuantización.
+- cpp-httplib: Servidor HTTP embebido para el ejemplo de servidor.
+- libcurl: Para descarga remota de modelos (si LLAMA_CURL=ON).
+- CUDA, Metal, Vulkan, SYCL, HIP, CANN: Frameworks de aceleración por GPU.
+- OpenBLAS, BLIS, NVPL: Bibliotecas BLAS para CPU.
+- pthread, dl, rt, m: Bibliotecas del sistema POSIX.
+- Python (convert_hf_to_gguf.py): Script de conversión de modelos Hugging Face.
+
+Keywords:
+- build-system
+- cmake
+- llama.cpp
+- GPU-acceleration
+- cross-platform
+- quantization
+- inference
+- library
+- packaging
+- CMakeLists.txt
+- ggml
+- server
+- sanitizer
+- deprecation
+- pkg-config
+- CMakePackageConfigHelpers
+
+SearchBoostTerms:
+- "CMakeLists.txt"
+- "llama.cpp"
+- "build"
+- "compile"
+- "ggml"
+- "cuda"
+- "metal"
+- "vulkan"
+- "quantize"
+- "server"
+- "cmake"
+- "install"
+- "package"
+- "configure"
+END_FILE_METADATA
+*/
 cmake_minimum_required(VERSION 3.14) # for add_link_options and implicit target directories.
 project("llama.cpp" C CXX)
 include(CheckIncludeFileCXX)
