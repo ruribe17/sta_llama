@@ -1,3 +1,66 @@
+/*
+FILE_METADATA:
+FileName: Makefile
+FilePath: /Makefile
+Module: build-system
+PrimaryResponsibility: Gestiona la compilación, enlace y generación de todos los binarios y bibliotecas del proyecto llama.cpp, incluyendo soporte multiplataforma y aceleración por hardware.
+DetailedDescription:
+- Define targets para compilar bibliotecas (ggml, llama, common), ejemplos de aplicación y pruebas unitarias, con configuraciones específicas para CUDA, Metal, Vulkan, OpenMP, etc.
+- Configura flags de compilación, dependencias y optimizaciones según el sistema operativo y arquitectura (x86_64, ARM, RISCV, etc.) y características de hardware disponibles.
+- Implementa mecanismos de compatibilidad y advertencias de deprecación para binarios antiguos (main, quantize, server) que fueron renombrados en versiones recientes.
+- Soporta integración con aceleradores de hardware mediante extensiones como GGML_CUDA, GGML_METAL, GGML_VULKAN, GGML_HIPBLAS y frameworks nativos como Accelerate en macOS.
+- Genera binarios de utilidad para inferencia, cuantización, evaluación, embeddings, servidores HTTP, validación de gramáticas, conversión de modelos y pruebas de rendimiento.
+
+MainClasses:
+- No se definen clases en este archivo, es un Makefile de construcción.
+
+MainFunctions:
+- default: Construye todos los binarios principales definidos en BUILD_TARGETS y LEGACY_TARGETS_BUILD.
+- test: Ejecuta todas las pruebas unitarias, con manejo especial para pruebas de tokenización con múltiples vocabularios.
+- clean: Elimina todos los archivos generados (objetos, bibliotecas, binarios) para una limpieza completa del proyecto.
+- $(LIB_GGML), $(LIB_LLAMA), $(LIB_COMMON): Generan bibliotecas dinámicas y estáticas para las capas de backend, modelo y utilidades comunes.
+- llama-server: Construye el servidor HTTP para inferencia con soporte para templates HTML/CSS/JS embebidos.
+- llama-quantize, llama-perplexity, llama-embedding: Construyen binarios de uso común para cuantización, evaluación de perplexidad y generación de embeddings.
+
+Dependencies:
+- ggml: Biblioteca principal de operaciones tensoriales y cuantización.
+- common: Módulo de utilidades compartidas (console, sampling, grammar-parser, etc.).
+- llama: Implementación del modelo LLaMA y su vocabulario.
+- CUDA, Metal, Vulkan, HIP: Drivers y SDKs para aceleración por GPU.
+- OpenBLAS, BLIS, NVPL: Bibliotecas BLAS para aceleración CPU.
+- libcurl: Para soporte HTTP en el servidor (si LLAMA_CURL está activado).
+- pthread: Para multi-hilo en sistemas POSIX.
+- libc, libm, libdl, librt: Bibliotecas del sistema para funciones de bajo nivel.
+
+Keywords:
+- build-system
+- llama.cpp
+- Makefile
+- GPU-acceleration
+- quantization
+- inference
+- cross-platform
+- deprecation
+- CUDA
+- Metal
+- Vulkan
+- OpenMP
+- BLAS
+- GGML
+
+SearchBoostTerms:
+- "Makefile"
+- "llama.cpp"
+- "build"
+- "compile"
+- "ggml"
+- "quantize"
+- "server"
+- "llama-cli"
+- "cuda"
+- "metal"
+END_FILE_METADATA
+*/
 # Define the default target now so that it is always the first target
 BUILD_TARGETS = \
 	libllava.a \
